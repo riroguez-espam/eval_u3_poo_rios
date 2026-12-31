@@ -1,0 +1,16 @@
+{
+  "validador-solid-clean-code": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/validar_solid_clean_code.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
