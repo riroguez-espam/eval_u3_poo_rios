@@ -16,7 +16,26 @@ public class ServicioRecepcionMp {
      *   (sin catch vacio ni catch generico Exception), informar en una linea y retornar false.
      */
     public boolean registrarLote(Recepcion recepcion, RecepcionDetalle detalle) {
-        // TODO 2: Implemente aqui el control estructurado de excepciones y registro.
-        return false;
+        try {
+            if (recepcion == null) {
+                throw new DatosRecepcionInvalidosException("La recepcion no puede ser nula.");
+            }
+            validador.validar(detalle);
+            recepcion.agregarDetalle(detalle);
+            notificador.notificar(
+                "Lote registrado: " + detalle.getProducto().getNombre()
+                + " (" + detalle.getPeso() + " kg)."
+            );
+            return true;
+        } catch (PesoFueraDeRangoException errorRango) {
+            System.out.println("Lote rechazado (peso fuera de rango): " + errorRango.getMessage());
+            return false;
+        } catch (DatosRecepcionInvalidosException errorDatos) {
+            System.out.println("Lote rechazado (datos invalidos): " + errorDatos.getMessage());
+            return false;
+        } catch (RecepcionMpException errorRecepcion) {
+            System.out.println("Lote rechazado (error de recepcion): " + errorRecepcion.getMessage());
+            return false;
+        }
     }
 }
